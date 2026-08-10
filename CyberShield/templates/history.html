@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan History</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/dashboard.css') }}">
+</head>
+<body class="history-page">
+
+<div class="sidebar">
+    <h2>CyberShield</h2>
+    <ul>
+        <li><a href="/dashboard">🏠 Dashboard</a></li>
+        <li><a href="/phishing">🎣 Phishing Detector</a></li>
+        <li class="active"><a href="/history">📜 Scan History</a></li>
+        <li><a href="/live_ids">🛡 IDS Monitor</a></li>
+        <li><a href="/analytics">📊 Analytics</a></li>
+        <li><a href="/report">📄 Reports</a></li>
+        <li><a href="/logout">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+
+<h1>Phishing Scan History</h1>
+
+<table class="alert-table">
+
+<tr>
+    <th>ID</th>
+    <th>URL</th>
+    <th>Score</th>
+    <th>Result</th>
+</tr>
+
+{% for scan in scans %}
+
+<tr>
+    <td>{{ scan[0] }}</td>
+    <td>{{ scan[1] }}</td>
+    <td>{{ scan[2] }}</td>
+    <td class="scan-result {{ 'phishing' if 'phishing' in scan[3]|lower else 'legitimate' }}">{{ scan[3] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

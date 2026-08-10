@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live IDS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>CyberShield</h2>
+    <ul>
+        <li><a href="/dashboard">🏠 Dashboard</a></li>
+        <li><a href="/phishing">🎣 Phishing Detector</a></li>
+        <li><a href="/history">📜 Scan History</a></li>
+        <li class="active"><a href="/live_ids">🛡 IDS Monitor</a></li>
+        <li><a href="/analytics">📊 Analytics</a></li>
+        <li><a href="/report">📄 Reports</a></li>
+        <li><a href="/logout">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <div class="topbar">
+        <h1>Live IDS Monitor</h1>
+        <p class="subheading">Real-time threat visibility</p>
+    </div>
+
+    <div class="panel">
+        <div class="live-panel">
+            <table class="alert-table">
+                <thead>
+                    <tr>
+                        <th class="ids-col-time">Time</th>
+                        <th class="ids-col-ip">IP Address</th>
+                        <th class="ids-col-severity">Severity</th>
+                        <th class="ids-col-alert">Alert</th>
+                    </tr>
+                </thead>
+                <tbody id="alerts-body"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function fetchAlerts(){
+        try{
+            const res = await fetch('{{ url_for("live_alerts") }}');
+            if(!res.ok) return;
+            const payload = await res.json();
+            const tbody = document.getElementById('alerts-body');
+            if(!tbody) return;
+
+            tbody.innerHTML = '';
+            // Alerts are stored newest-first, so render them in that order.
+            (payload.alerts || []).forEach(alert => {
+                const tr = document.createElement('tr');
+                tr.className = 'alert-row';
+                const severity = (alert.severity || 'warning').toLowerCase();
+                tr.innerHTML = `
+                    <td class="alert-time">${alert.time || ''}</td>
+                    <td class="alert-ip">${alert.ip || ''}</td>
+                    <td class="alert-msg"><span class="alert-badge severity-${severity}">${severity}</span></td>
+                    <td class="alert-msg"><span class="alert-badge">${alert.message || ''}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }catch(e){
+            console.error('Failed to fetch alerts', e);
+        }
+    }
+
+    setInterval(fetchAlerts, 3000);
+    document.addEventListener('DOMContentLoaded', fetchAlerts);
+</script>
+</body>
+</html>

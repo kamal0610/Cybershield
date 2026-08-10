@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan Result</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body class="result-page">
+
+<div class="sidebar">
+    <h2>CyberShield</h2>
+    <ul>
+        <li><a href="/dashboard">🏠 Dashboard</a></li>
+        <li><a href="/phishing">🎣 Phishing Detector</a></li>
+        <li><a href="/history">📜 Scan History</a></li>
+        <li><a href="/live_ids">🛡 IDS Monitor</a></li>
+        <li><a href="/analytics">📊 Analytics</a></li>
+        <li><a href="/report">📄 Reports</a></li>
+        <li><a href="/logout">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+
+    <div class="cards">
+        <div class="card">
+            <h3>Result</h3>
+            <h1>Ready</h1>
+        </div>
+        <div class="card">
+            <h3>Threat Level</h3>
+            <h1>Live</h1>
+        </div>
+        <div class="card">
+            <h3>Status</h3>
+            <h1>Updated</h1>
+        </div>
+    </div>
+
+    <div class="result-card">
+
+        <h2>Scan Result</h2>
+
+        <p class="result-label"><strong>URL:</strong> {{ url }}</p>
+        <p class="result-label"><strong>Risk Score:</strong> {{ score }}</p>
+
+        <div class="result-reasons">
+            <h3>Detection Reasons</h3>
+            <ul>
+            {% for reason in reasons %}
+                <li>{{ reason }}</li>
+            {% endfor %}
+            </ul>
+        </div>
+
+        <h1 class="result-status {{ 'phishing' if 'phishing' in result|lower else 'legitimate' }}">{{ result }}</h1>
+
+        <form class="scan-again-form" action="/scan" method="POST">
+            <label for="next-url">Scan another URL</label>
+            <div class="scan-again-controls">
+                <input id="next-url" type="text" name="url" placeholder="Enter another URL to scan" required>
+                <button type="submit">Scan Again</button>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

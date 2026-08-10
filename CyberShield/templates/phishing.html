@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing Detector</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body class="phishing-page">
+
+<div class="sidebar">
+    <h2>CyberShield</h2>
+    <ul>
+        <li><a href="/dashboard">🏠 Dashboard</a></li>
+        <li class="active"><a href="/phishing">🎣 Phishing Detector</a></li>
+        <li><a href="/history">📜 Scan History</a></li>
+        <li><a href="/live_ids">🛡 IDS Monitor</a></li>
+        <li><a href="/analytics">📊 Analytics</a></li>
+        <li><a href="/report">📄 Reports</a></li>
+        <li><a href="/logout">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+
+    <h1>Phishing Website Detector</h1>
+
+    <p class="page-subtitle">Submit a URL and CyberShield will inspect it for phishing risk.</p>
+
+    <div class="scan-card">
+
+        <form action="/scan" method="POST">
+
+            <input type="text"
+                   name="url"
+                   placeholder="Enter URL to Scan"
+                   required>
+
+            <button type="submit">
+                Scan URL
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

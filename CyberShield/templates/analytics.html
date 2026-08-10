@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>CyberShield</h2>
+    <ul>
+        <li><a href="/dashboard">🏠 Dashboard</a></li>
+        <li><a href="/phishing">🎣 Phishing Detector</a></li>
+        <li><a href="/history">📜 Scan History</a></li>
+        <li><a href="/live_ids">🛡 IDS Monitor</a></li>
+        <li class="active"><a href="/analytics">📊 Analytics</a></li>
+        <li><a href="/report">📄 Reports</a></li>
+        <li><a href="/logout">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <div class="topbar">
+        <h1>Security Overview</h1>
+        <p class="subheading">Monitor URL risk, verified IDS alerts, and the sources driving security activity.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>URLs Analyzed</h3>
+            <h1>{{ total_scans }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>High-Risk URLs</h3>
+            <h1>{{ phishing_count }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Security Score</h3>
+            <h1>{{ score }}%</h1>
+        </div>
+
+        <div class="card">
+            <h3>Verified IDS Alerts</h3>
+            <h1>{{ total_ids_events }}</h1>
+        </div>
+    </div>
+
+    <div class="analytics-grid">
+        <section class="panel analytics-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Web protection</p>
+                    <h2>URL risk summary</h2>
+                </div>
+            </div>
+            <div class="metric-list">
+                <div><span>High-risk URL rate</span><strong>{{ phishing_rate }}%</strong></div>
+                <div><span>Average URL risk score</span><strong>{{ average_risk_score }}</strong></div>
+                <div><span>Low-risk URLs</span><strong>{{ total_scans - phishing_count }}</strong></div>
+            </div>
+        </section>
+
+        <section class="panel analytics-panel">
+            <p class="eyebrow">Alert priority</p>
+            <h2>IDS alert breakdown</h2>
+            <div class="severity-summary">
+                <div class="severity-item critical"><span>Critical</span><strong>{{ critical_ids_events }}</strong></div>
+                <div class="severity-item warning"><span>Warnings</span><strong>{{ warning_ids_events }}</strong></div>
+            </div>
+        </section>
+    </div>
+
+    <div class="analytics-grid">
+        <section class="panel analytics-panel">
+            <p class="eyebrow">Source activity</p>
+            <h2>Most frequently detected sources</h2>
+            <div class="rank-list">
+                {% for ip, count in top_sources %}
+                <div><code>{{ ip }}</code><span>{{ count }} event{{ '' if count == 1 else 's' }}</span></div>
+                {% else %}
+                <p class="empty-state">No verified IDS alerts have been captured yet.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="panel analytics-panel">
+            <p class="eyebrow">Detection trends</p>
+            <h2>Most common alert types</h2>
+            <div class="rank-list">
+                {% for name, count in detection_types %}
+                <div><span>{{ name }}</span><strong>{{ count }}</strong></div>
+                {% else %}
+                <p class="empty-state">No detection patterns are available yet.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <section class="panel analytics-panel recent-analytics">
+        <p class="eyebrow">Recent activity</p>
+        <h2>Latest verified alerts</h2>
+        <div class="analytics-table-wrap">
+            <table class="alert-table">
+                <thead><tr><th>Time</th><th>Source IP</th><th>Severity</th><th>Detection</th></tr></thead>
+                <tbody>
+                    {% for alert in recent_alerts %}
+                    <tr>
+                        <td>{{ alert.time }}</td><td>{{ alert.ip }}</td>
+                        <td><span class="alert-badge severity-{{ alert.severity }}">{{ alert.severity }}</span></td>
+                        <td>{{ alert.message }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="empty-state">No genuine IDS alerts have been captured yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="cards analytics-legacy-cards">
+        <div class="card">
+            <h3>Critical Alerts</h3>
+            <h1>{{ critical_ids_events }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Warning Alerts</h3>
+            <h1>{{ warning_ids_events }}</h1>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

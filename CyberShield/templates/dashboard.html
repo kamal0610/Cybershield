@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CyberShield Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>CyberShield</h2>
+
+    <ul>
+        <li>
+            <a href="/dashboard">🏠 Dashboard</a>
+        </li>
+        <li>
+            <a href="/phishing">
+                🎣 Phishing Detector
+            </a>
+        </li>
+        <li>
+            <a href="/history">
+                📜 Scan History
+            </a>
+        </li>
+        <li>
+            <a href="/live_ids">
+                🛡 IDS Monitor
+            </a>
+        </li>
+        <li>
+            <a href="/analytics">
+                📊 Analytics
+            </a>
+        </li>
+        <li>
+            <a href="/report">
+                📄 Reports
+            </a>
+        </li>
+        <li>
+            <a href="/logout">
+                🚪 Logout
+            </a>
+        </li>
+    </ul>
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <h1>Security Operations Center</h1>
+        <p class="subheading">Welcome, {{ username }}</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Scans</h3>
+            <h1>{{ total_scans }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Phishing URLs</h3>
+            <h1>{{ phishing_count }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Security Score</h3>
+            <h1>{{ score }}%</h1>
+        </div>
+
+    </div>
+
+    <div class="security-box">
+
+        <h2>Security Score</h2>
+
+        <div class="progress">
+
+            <div class="progress-bar"
+                 style="width: {{ score }}%">
+            </div>
+
+        </div>
+
+        <h3>{{ score }}%</h3>
+
+        <a href="/report/download" class="report-btn">
+            Download Report
+        </a>
+
+    </div>
+
+    <div class="chart-card">
+
+        <h2>Threat Analytics</h2>
+
+        <canvas id="threatChart"></canvas>
+
+    </div>
+
+    <div class="panel">
+        <h2>Recent Incidents</h2>
+        <div id="incidentsList"></div>
+    </div>
+
+</div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

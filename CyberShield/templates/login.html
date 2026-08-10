@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CyberShield Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <h1>CyberShield</h1>
+        <p>Threat Detection System</p>
+
+        <form method="POST">
+
+            <input type="text"
+                   id="username"
+                   name="username"
+                   placeholder="Username"
+                   autocomplete="username"
+                   required>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Password"
+                   autocomplete="current-password"
+                   required>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    document.getElementById('username').addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            document.getElementById('password').focus();
+        }
+    });
+</script>
+
+</body>
+</html>

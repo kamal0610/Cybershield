@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>CyberShield</h2>
+    <ul>
+        <li><a href="/dashboard">🏠 Dashboard</a></li>
+        <li><a href="/phishing">🎣 Phishing Detector</a></li>
+        <li><a href="/history">📜 Scan History</a></li>
+        <li><a href="/live_ids">🛡 IDS Monitor</a></li>
+        <li><a href="/analytics">📊 Analytics</a></li>
+        <li><a href="/report">📄 Reports</a></li>
+        <li><a href="/logout">🚪 Logout</a></li>
+    </ul>
+</div>
+
+<div class="main">
+
+    <div class="cards">
+        <div class="card">
+            <h3>Access</h3>
+            <h1>Secure</h1>
+        </div>
+        <div class="card">
+            <h3>Protection</h3>
+            <h1>Enabled</h1>
+        </div>
+        <div class="card">
+            <h3>Status</h3>
+            <h1>Ready</h1>
+        </div>
+    </div>
+
+    <form method="POST" action="/register">
+
+        <input type="text"
+               name="username"
+               placeholder="Username"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Password"
+               required>
+
+        <button type="submit">
+            Register
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
